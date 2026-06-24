@@ -1,0 +1,16 @@
+flowchart TB
+    RN["RootNavigator - Native Stack"]
+    MN["MainNavigator - Bottom Tabs"]
+    PN["ProfileNavigator - Stack"]
+    RN --> MN
+    RN --> PD["PluginDetail modal"]
+    RN --> TS["Testimonials modal"]
+    MN --> H["HomeScreen"]
+    MN --> PL["PluginsScreen"]
+    MN --> SV["ServicesScreen"]
+    MN --> SD["ScheduleDemoScreen"]
+    MN --> PN
+    PN --> PM["ProfileScreen"]
+    PN --> SP["SavedPluginsScreen"]
+    PN --> DR["DemoRequestsScreen"]
+    PN --> ST["SettingsScreen"]

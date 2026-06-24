@@ -1,0 +1,12 @@
+flowchart TD
+    A[Splash Screen] --> B[Onboarding Carousel]
+    B --> C{User Choice}
+    C -->|Sign In| D[Login]
+    C -->|Sign Up| E[Register]
+    C -->|Skip| D
+    D -->|Success| F[Main App]
+    D -->|Guest| F
+    E -->|Success| F
+    D -->|Forgot| G[Forgot Password]
+    G -->|Email Sent| H[Reset Password]
+    H -->|Success| D

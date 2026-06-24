@@ -1,0 +1,23 @@
+flowchart TB
+    Root["mba-link-app/"]
+    Root --> Entry["App.tsx - index.ts - global.css"]
+    Root --> Docs["docs/ARCHITECTURE.md"]
+    Root --> Src["src/"]
+    subgraph SrcTree["src/"]
+        Nav["navigation/"]
+        Screens["screens/"]
+        Comp["components/"]
+        Stores["stores/"]
+        Hooks["hooks/"]
+        Design["design/"]
+        Data["data/"]
+        Config["config/"]
+    end
+    Src --> Nav
+    Src --> Screens
+    Src --> Comp
+    Src --> Stores
+    Src --> Hooks
+    Src --> Design
+    Src --> Data
+    Src --> Config

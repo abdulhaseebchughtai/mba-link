@@ -1,0 +1,50 @@
+flowchart TB
+    subgraph Root["RootNavigator (Stack)"]
+        Main["MainNavigator (Tabs)"]
+        PD["PluginDetail (modal)"]
+        TM["Testimonials (modal)"]
+    end
+
+    subgraph Tabs["MainNavigator - Bottom Tabs"]
+        Home["Home"]
+        Plugins["Plugins"]
+        Services["Services"]
+        Demo["ScheduleDemo"]
+        Profile["ProfileNavigator"]
+    end
+
+    subgraph ProfileStack["ProfileNavigator (Stack)"]
+        PM["ProfileMain"]
+        SP["SavedPlugins"]
+        DR["DemoRequests"]
+        ST["Settings"]
+    end
+
+    subgraph PlannedAuth["Planned - AuthNavigator"]
+        Splash["Splash"]
+        Onboard["Onboarding"]
+        Login["Login / Register"]
+        Reset["Forgot / Reset Password"]
+    end
+
+    subgraph PlannedModals["Planned - Modals"]
+        SD["ServiceDetail"]
+        Contact["Contact"]
+    end
+
+    subgraph PlannedAdmin["Planned - AdminNavigator"]
+        Admin["8 admin screens"]
+    end
+
+    Main --> Home
+    Main --> Plugins
+    Main --> Services
+    Main --> Demo
+    Main --> Profile
+    Profile --> PM
+    Profile --> SP
+    Profile --> DR
+    Profile --> ST
+    Home --> PD
+    Plugins --> PD
+    Home --> TM

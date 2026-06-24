@@ -1,0 +1,14 @@
+flowchart TB
+    IDX["index.ts registerRootComponent"]
+    APP["App.tsx"]
+    AP["AppProviders"]
+    RN["RootNavigator"]
+    subgraph Providers["AppProviders"]
+        GH["GestureHandlerRootView"]
+        SA["SafeAreaProvider"]
+        QC["QueryClientProvider"]
+        EB["AppErrorBoundary"]
+        SB["StatusBar"]
+    end
+    IDX --> APP --> AP --> RN
+    AP --> GH --> SA --> QC --> EB --> SB

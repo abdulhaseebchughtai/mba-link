@@ -1,0 +1,29 @@
+flowchart LR
+    subgraph UI["Screens and Components"]
+        HS["HomeScreen"]
+        PS["PluginsScreen"]
+        PDS["PluginDetailScreen"]
+        SDS["ScheduleDemoScreen"]
+    end
+    subgraph Hooks["React Query Hooks"]
+        UP["usePlugins / useFeaturedPlugins / usePlugin"]
+        UFP["useFreePlugins"]
+    end
+    subgraph Stores["Zustand Stores"]
+        SP["savedPluginsStore - AsyncStorage"]
+        DR["demoRequestStore - AsyncStorage"]
+    end
+    subgraph Data["Data Layer"]
+        MD["data/mockData.ts"]
+        FP["data/plugins/*"]
+    end
+    HS --> UP
+    PS --> UP
+    PS --> UFP
+    PDS --> UP
+    PDS --> SP
+    SDS --> DR
+    UP --> MD
+    UFP --> FP
+    SP --> AS[("AsyncStorage")]
+    DR --> AS

@@ -1,0 +1,35 @@
+flowchart TB
+    App["App.tsx"]
+    AP["AppProviders"]
+    Nav["RootNavigator - Screens"]
+    subgraph Core["components/core"]
+        SC["ScreenContainer"]
+        AH["AppHeader"]
+        AB["AppButton / AppInput"]
+        AC["AppCard / PluginCard"]
+        EB["AppErrorBoundary"]
+    end
+    subgraph Mobile["components/mobile"]
+        MH["MobileHeroCard"]
+        MQ["MobileQuickActions"]
+        MS["MobileSectionHeader"]
+        MP["MobilePluginRow / MobileServiceRow"]
+        MT["TestimonialsSection"]
+    end
+    subgraph Demo["components/demo"]
+        DF["DemoFormContent"]
+        DC["DemoContactStep / DemoNeedsStep / DemoReviewStep"]
+        DS["DemoSuccessView"]
+    end
+    subgraph PluginDetail["components/plugin-detail"]
+        PH["PluginDetailHero"]
+        PF["PluginFeatureList"]
+    end
+    App --> AP --> Nav
+    Nav --> SC
+    SC --> AH
+    SC --> AC
+    SC --> AB
+    Nav --> Mobile
+    Nav --> Demo
+    Nav --> PluginDetail

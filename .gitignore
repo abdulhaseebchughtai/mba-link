@@ -21,6 +21,15 @@ expo-env.d.ts
 # Metro
 .metro-health-check*
 
+# runtime logs
+.logs/
+
+# local caches (Expo Go binaries — downloaded by start.sh)
+.cache/
+
+# generated at dev start
+expo-qr.png
+
 # debug
 npm-debug.*
 yarn-debug.*
@@ -39,3 +48,5 @@ yarn-error.*
 # generated native folders
 /ios
 /android
+
+.env.local

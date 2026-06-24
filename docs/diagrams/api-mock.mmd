@@ -1,0 +1,6 @@
+flowchart TB
+    Hooks["hooks/usePlugins.ts and useFreePlugins.ts"]
+    Mock["data/mockData.ts and data/plugins/*"]
+    RQ["React Query Cache"]
+    Hooks --> Mock
+    Hooks --> RQ

@@ -1,0 +1,16 @@
+flowchart TB
+    API["api.ts Axios instance + interceptors"]
+    Auth["authService.ts"]
+    Plugin["pluginService.ts"]
+    Service["serviceService.ts"]
+    Demo["demoService.ts"]
+    Contact["contactService.ts"]
+    Admin["adminService.ts"]
+    Env["EXPO_PUBLIC_API_URL"]
+    API --> Auth
+    API --> Plugin
+    API --> Service
+    API --> Demo
+    API --> Contact
+    API --> Admin
+    API --> Env

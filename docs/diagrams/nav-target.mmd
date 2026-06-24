@@ -1,0 +1,16 @@
+flowchart TB
+    Root["RootNavigator Stack"]
+    subgraph Auth["AuthNavigator - unauthenticated"]
+        A1["Splash - Onboarding - Login/Register"]
+        A2["ForgotPassword - ResetPassword"]
+    end
+    subgraph Main["MainNavigator - authenticated/guest"]
+        T1["Home - Plugins - Services - ScheduleDemo"]
+        T2["ProfileNavigator Stack"]
+        T3["PluginDetail - ServiceDetail - Contact modals"]
+        T4["AdminNavigator Stack - 8 screens"]
+    end
+    Root --> Auth
+    Root --> Main
+    T2 --> P1["ProfileMain - SavedPlugins - ScheduledDemos"]
+    T2 --> P2["SupportTickets - Notifications - Settings - HelpCenter"]
