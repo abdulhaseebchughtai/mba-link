@@ -1,13 +1,11 @@
 import React from 'react';
-import { Text, StyleSheet } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { CompositeNavigationProp } from '@react-navigation/native';
-import { ScreenContainer, AppHeader, PluginCard } from '../../components/core';
+import { ScreenContainer, AppHeader, PluginCard, EmptyState } from '../../components/core';
 import { usePlugins } from '../../hooks/usePlugins';
 import { useSavedPluginsStore } from '../../stores/savedPluginsStore';
 import { ProfileStackParamList, RootStackParamList } from '../../navigation/types';
-import { colors, spacing, typography } from '../../design';
 
 type Nav = CompositeNavigationProp<
   NativeStackNavigationProp<ProfileStackParamList>,
@@ -24,7 +22,13 @@ export function SavedPluginsScreen() {
     <ScreenContainer>
       <AppHeader title="Saved Plugins" showBack onBack={() => navigation.goBack()} />
       {saved.length === 0 ? (
-        <Text style={styles.empty}>No saved plugins yet</Text>
+        <EmptyState
+          icon="heart-outline"
+          title="No saved plugins yet"
+          message="Tap the save button on any plugin to bookmark it here."
+          actionLabel="Browse plugins"
+          onAction={() => navigation.getParent()?.navigate('Plugins')}
+        />
       ) : (
         saved.map((plugin) => (
           <PluginCard
@@ -38,7 +42,3 @@ export function SavedPluginsScreen() {
     </ScreenContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  empty: { ...typography.body, color: colors.textSecondary, textAlign: 'center', marginTop: spacing.xxl },
-});

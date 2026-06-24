@@ -2,9 +2,9 @@ import React, { useState } from 'react';
 import { View, Text, ScrollView, StyleSheet, NativeSyntheticEvent, NativeScrollEvent } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { DEMO_EXPERTS } from '../../constants/demoForm';
-import { colors, spacing, radius, typography } from '../../design';
+import { colors, spacing, radius, typography, shadows } from '../../design';
 
-const CARD_WIDTH = 140;
+const CARD_WIDTH = 148;
 const CARD_SPACING = spacing.md;
 
 export function ExpertCarousel() {
@@ -17,7 +17,8 @@ export function ExpertCarousel() {
   };
 
   return (
-    <View style={styles.wrap}>
+    <View style={[styles.wrap, shadows.card]}>
+      <Text style={styles.overline}>Your demo team</Text>
       <Text style={styles.heading}>Go 1:1 with an expert</Text>
       <Text style={styles.subheading}>Meet the team who will tailor your demo</Text>
 
@@ -67,48 +68,49 @@ export function ExpertCarousel() {
 const styles = StyleSheet.create({
   wrap: {
     marginBottom: spacing.lg,
-    paddingVertical: spacing.md,
-    paddingHorizontal: spacing.sm,
-    borderRadius: radius.lg,
+    paddingVertical: spacing.lg,
+    paddingHorizontal: spacing.md,
+    borderRadius: radius.xxl,
     backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderLight,
   },
-  heading: { ...typography.section, color: colors.text, marginBottom: 4 },
+  overline: { ...typography.overline, color: colors.secondary, textTransform: 'uppercase', marginBottom: 4 },
+  heading: { ...typography.h3, color: colors.text, marginBottom: 4 },
   subheading: { ...typography.caption, color: colors.textSecondary, marginBottom: spacing.md },
   list: { paddingHorizontal: spacing.sm },
   cardWrap: {
     width: CARD_WIDTH,
     marginRight: CARD_SPACING,
     alignItems: 'center',
-    opacity: 0.65,
-    transform: [{ scale: 0.92 }],
+    opacity: 0.6,
+    transform: [{ scale: 0.9 }],
   },
   cardWrapActive: {
     opacity: 1,
     transform: [{ scale: 1 }],
   },
   avatarRing: {
-    width: 88,
-    height: 88,
-    borderRadius: 44,
+    width: 92,
+    height: 92,
+    borderRadius: 46,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.sm,
   },
   avatar: {
-    width: 76,
-    height: 76,
-    borderRadius: 38,
+    width: 80,
+    height: 80,
+    borderRadius: 40,
     backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  initials: { fontSize: 22, fontWeight: '700', color: colors.primary },
-  name: { ...typography.caption, color: colors.textSecondary, fontWeight: '600', textAlign: 'center' },
+  initials: { fontSize: 24, fontWeight: '700', color: colors.primary },
+  name: { ...typography.caption, color: colors.textMuted, fontWeight: '600', textAlign: 'center' },
   nameActive: { color: colors.text, fontSize: 13 },
-  role: { ...typography.caption, color: colors.textSecondary, fontSize: 11, textAlign: 'center', marginTop: 2 },
+  role: { ...typography.caption, color: colors.textMuted, fontSize: 11, textAlign: 'center', marginTop: 2 },
   dots: { flexDirection: 'row', justifyContent: 'center', gap: 6, marginTop: spacing.sm },
   dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: colors.border },
-  dotActive: { width: 18, backgroundColor: colors.secondary },
+  dotActive: { width: 20, backgroundColor: colors.secondary },
 });

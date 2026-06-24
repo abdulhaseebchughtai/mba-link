@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
@@ -26,46 +27,48 @@ export function ProfileScreen() {
     <ScreenContainer>
       <AppHeader title="Profile" subtitle="Account & preferences" />
 
-      <AppCard style={styles.userCard}>
-        <View style={styles.avatar}>
+      <AppCard style={styles.userCard} elevated>
+        <LinearGradient colors={[`${colors.primary}16`, `${colors.secondary}10`]} style={styles.avatar}>
           <Text style={styles.avatarText}>JD</Text>
-        </View>
+        </LinearGradient>
         <View style={styles.userInfo}>
           <Text style={styles.name}>Jane District</Text>
           <Text style={styles.email}>jane@district.edu</Text>
-          <Text style={styles.meta}>Springfield School District</Text>
+          <View style={styles.districtPill}>
+            <Text style={styles.meta}>Springfield School District</Text>
+          </View>
         </View>
       </AppCard>
 
       <Text style={styles.groupLabel}>Account</Text>
-      <AppCard padding="none" style={styles.groupCard}>
+      <AppCard padding="none" style={styles.groupCard} elevated>
         {MENU.map((item, index) => (
           <TouchableOpacity
             key={item.id}
             onPress={() => navigation.navigate(item.screen)}
             style={[styles.menuRow, index < MENU.length - 1 && styles.menuRowBorder]}
           >
-            <View style={styles.menuIcon}>
+            <LinearGradient colors={[`${colors.primary}12`, `${colors.secondary}08`]} style={styles.menuIcon}>
               <Ionicons name={item.icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.primary} />
-            </View>
+            </LinearGradient>
             <Text style={styles.menuLabel}>{item.label}</Text>
-            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </TouchableOpacity>
         ))}
       </AppCard>
 
       <Text style={styles.groupLabel}>Support</Text>
-      <AppCard padding="none" style={styles.groupCard}>
+      <AppCard padding="none" style={styles.groupCard} elevated>
         {SUPPORT.map((item, index) => (
           <TouchableOpacity
             key={item.id}
             style={[styles.menuRow, index < SUPPORT.length - 1 && styles.menuRowBorder]}
           >
-            <View style={styles.menuIcon}>
-              <Ionicons name={item.icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.primary} />
-            </View>
+            <LinearGradient colors={[`${colors.secondary}12`, `${colors.primary}08`]} style={styles.menuIcon}>
+              <Ionicons name={item.icon as keyof typeof Ionicons.glyphMap} size={20} color={colors.secondary} />
+            </LinearGradient>
             <Text style={styles.menuLabel}>{item.label}</Text>
-            <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
           </TouchableOpacity>
         ))}
       </AppCard>
@@ -78,24 +81,30 @@ export function ProfileScreen() {
 const styles = StyleSheet.create({
   userCard: { flexDirection: 'row', alignItems: 'center', marginBottom: spacing.lg },
   avatar: {
-    width: 56,
-    height: 56,
-    borderRadius: radius.lg,
-    backgroundColor: `${colors.primary}12`,
+    width: 64,
+    height: 64,
+    borderRadius: radius.xl,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,
   },
-  avatarText: { ...typography.h3, color: colors.primary },
+  avatarText: { ...typography.h2, color: colors.primary },
   userInfo: { flex: 1 },
   name: { ...typography.h3, color: colors.text },
   email: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
-  meta: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
+  districtPill: {
+    alignSelf: 'flex-start',
+    backgroundColor: colors.surfaceMuted,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 4,
+    borderRadius: radius.sm,
+    marginTop: spacing.sm,
+  },
+  meta: { ...typography.caption, color: colors.textSecondary },
   groupLabel: {
-    ...typography.label,
-    color: colors.textSecondary,
+    ...typography.overline,
+    color: colors.textMuted,
     textTransform: 'uppercase',
-    letterSpacing: 0.6,
     marginBottom: spacing.sm,
     marginLeft: 4,
   },
@@ -105,14 +114,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
-    minHeight: 52,
+    minHeight: 56,
   },
-  menuRowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+  menuRowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderLight },
   menuIcon: {
-    width: 36,
-    height: 36,
-    borderRadius: radius.sm,
-    backgroundColor: `${colors.primary}08`,
+    width: 40,
+    height: 40,
+    borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: spacing.md,

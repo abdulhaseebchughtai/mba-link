@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Plugin } from '../../types';
 import { colors, spacing, radius, typography } from '../../design';
@@ -18,12 +19,12 @@ export function MobilePluginRow({ plugin, onPress, isLast }: MobilePluginRowProp
   return (
     <TouchableOpacity
       onPress={onPress}
-      activeOpacity={0.7}
+      activeOpacity={0.75}
       style={[styles.row, !isLast && styles.rowBorder]}
     >
-      <View style={styles.iconWrap}>
+      <LinearGradient colors={[`${colors.primary}16`, `${colors.secondary}10`]} style={styles.iconWrap}>
         <Ionicons name={iconName} size={22} color={colors.primary} />
-      </View>
+      </LinearGradient>
       <View style={styles.content}>
         <Text style={styles.title} numberOfLines={1}>
           {plugin.name}
@@ -31,8 +32,11 @@ export function MobilePluginRow({ plugin, onPress, isLast }: MobilePluginRowProp
         <Text style={styles.desc} numberOfLines={2}>
           {description}
         </Text>
+        <Text style={styles.category}>{plugin.category}</Text>
       </View>
-      <Ionicons name="chevron-forward" size={20} color={colors.textSecondary} />
+      <View style={styles.chevronCircle}>
+        <Ionicons name="chevron-forward" size={16} color={colors.secondary} />
+      </View>
     </TouchableOpacity>
   );
 }
@@ -43,19 +47,27 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
-    minHeight: 72,
+    minHeight: 80,
     gap: spacing.md,
   },
-  rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+  rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderLight },
   iconWrap: {
-    width: 44,
-    height: 44,
-    borderRadius: radius.md,
-    backgroundColor: `${colors.primary}10`,
+    width: 48,
+    height: 48,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
   content: { flex: 1 },
   title: { ...typography.section, color: colors.text, marginBottom: 2 },
   desc: { ...typography.caption, color: colors.textSecondary, lineHeight: 18 },
+  category: { ...typography.overline, color: colors.secondary, marginTop: 4, fontSize: 10 },
+  chevronCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: `${colors.secondary}10`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

@@ -9,7 +9,7 @@ import { usePlugin } from '../../hooks/usePlugins';
 import { getPluginDisplayInfo } from '../../utils/pluginDisplay';
 import { useSavedPluginsStore } from '../../stores/savedPluginsStore';
 import { RootStackParamList } from '../../navigation/types';
-import { colors, spacing, typography } from '../../design';
+import { colors, spacing, typography, radius, shadows } from '../../design';
 
 export function PluginDetailScreen() {
   const navigation = useNavigation<NativeStackNavigationProp<RootStackParamList>>();
@@ -50,23 +50,34 @@ export function PluginDetailScreen() {
       <PluginDetailHero displayInfo={displayInfo} category={plugin.category} isFree={plugin.isFree} />
       <PluginFeatureList features={plugin.features} />
 
-      <AppButton
-        title={plugin.isFree ? 'Get free plugin' : 'Request demo'}
-        onPress={handleScheduleDemo}
-        fullWidth
-      />
-      <AppButton
-        title={isPluginSaved ? 'Saved to profile' : 'Save plugin'}
-        variant="outline"
-        onPress={() => toggle(plugin.id)}
-        fullWidth
-        style={styles.saveButton}
-      />
+      <View style={[styles.actions, shadows.md]}>
+        <AppButton
+          title={plugin.isFree ? 'Get free plugin' : 'Request demo'}
+          onPress={handleScheduleDemo}
+          fullWidth
+        />
+        <AppButton
+          title={isPluginSaved ? 'Saved to profile' : 'Save plugin'}
+          variant="outline"
+          onPress={() => toggle(plugin.id)}
+          fullWidth
+          style={isPluginSaved ? styles.savedBtn : undefined}
+        />
+      </View>
     </ScreenContainer>
   );
 }
 
 const styles = StyleSheet.create({
   loading: { ...typography.body, color: colors.textSecondary },
-  saveButton: { marginTop: spacing.sm, marginBottom: spacing.lg },
+  actions: {
+    gap: spacing.sm,
+    backgroundColor: colors.surface,
+    padding: spacing.md,
+    borderRadius: radius.xl,
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+    marginBottom: spacing.lg,
+  },
+  savedBtn: { borderColor: colors.success, backgroundColor: `${colors.success}08` },
 });

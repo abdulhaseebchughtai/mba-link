@@ -1,7 +1,8 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Testimonial } from '../../types';
-import { colors, spacing, radius, typography } from '../../design';
+import { colors, spacing, radius, typography, shadows } from '../../design';
 import { AppCard } from '../core/AppCard';
 
 interface MobileTestimonialCardProps {
@@ -51,15 +52,15 @@ function HighlightedQuote({ quote, highlights }: { quote: string; highlights?: s
 
 export function MobileTestimonialCard({ testimonial, compact }: MobileTestimonialCardProps) {
   return (
-    <AppCard style={[styles.card, compact && styles.cardCompact]}>
-      <View style={styles.quoteBadge}>
+    <AppCard style={[styles.card, compact && styles.cardCompact, shadows.card]} elevated>
+      <LinearGradient colors={[colors.accentPink, `${colors.accentPink}CC`]} style={styles.quoteBadge}>
         <Text style={styles.quoteMark}>"</Text>
-      </View>
+      </LinearGradient>
 
       <View style={styles.body}>
-        <View style={styles.avatar}>
+        <LinearGradient colors={[`${colors.primary}14`, `${colors.secondary}10`]} style={styles.avatar}>
           <Text style={styles.initials}>{testimonial.initials}</Text>
-        </View>
+        </LinearGradient>
         <View style={styles.textCol}>
           <HighlightedQuote quote={testimonial.quote} highlights={testimonial.highlights} />
           <Text style={styles.author}>{testimonial.author.toUpperCase()}</Text>
@@ -84,10 +85,9 @@ const styles = StyleSheet.create({
     position: 'absolute',
     top: -14,
     alignSelf: 'center',
-    width: 32,
-    height: 32,
-    borderRadius: 16,
-    backgroundColor: colors.accentPink,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
     alignItems: 'center',
     justifyContent: 'center',
     zIndex: 1,
@@ -100,7 +100,6 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: `${colors.primary}12`,
     alignItems: 'center',
     justifyContent: 'center',
     flexShrink: 0,
@@ -111,5 +110,5 @@ const styles = StyleSheet.create({
   highlight: { color: colors.secondary, fontWeight: '600' },
   author: { ...typography.label, color: colors.text, letterSpacing: 0.4, marginBottom: 2 },
   role: { ...typography.caption, color: colors.textSecondary },
-  district: { ...typography.caption, color: colors.textSecondary, marginTop: 2 },
+  district: { ...typography.caption, color: colors.textMuted, marginTop: 2 },
 });

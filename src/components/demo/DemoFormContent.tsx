@@ -8,7 +8,7 @@ import { DemoNeedsStep } from './DemoNeedsStep';
 import { DemoReviewStep } from './DemoReviewStep';
 import { DemoFormFooter } from './DemoFormFooter';
 import { DemoDraft } from '../../stores/demoRequestStore';
-import { colors, spacing, typography } from '../../design';
+import { colors, spacing, typography, radius } from '../../design';
 
 interface DemoFormContentProps {
   currentStep: number;
@@ -60,6 +60,13 @@ export function DemoFormContent({
 }
 
 const styles = StyleSheet.create({
-  stepLabel: { ...typography.h3, color: colors.text, marginBottom: spacing.sm },
-  error: { ...typography.caption, color: colors.error, marginBottom: spacing.sm },
+  stepLabel: { ...typography.h3, color: colors.text, marginBottom: spacing.sm, marginTop: spacing.sm },
+  error: {
+    ...typography.caption,
+    color: colors.error,
+    marginBottom: spacing.sm,
+    backgroundColor: `${colors.error}10`,
+    padding: spacing.sm,
+    borderRadius: radius.lg,
+  },
 });

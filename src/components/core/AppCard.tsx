@@ -6,6 +6,8 @@ interface AppCardProps extends ViewProps {
   children: React.ReactNode;
   padding?: keyof typeof paddingMap;
   elevated?: boolean;
+  /** Softer border, no shadow — nested content */
+  flat?: boolean;
 }
 
 const paddingMap = {
@@ -15,12 +17,13 @@ const paddingMap = {
   lg: spacing.lg,
 } as const;
 
-export function AppCard({ children, padding = 'md', elevated, style, ...props }: AppCardProps) {
+export function AppCard({ children, padding = 'md', elevated, flat, style, ...props }: AppCardProps) {
   return (
     <View
       style={[
         styles.card,
-        elevated ? shadows.md : shadows.sm,
+        flat && styles.flat,
+        elevated ? shadows.md : flat ? null : shadows.card,
         { padding: paddingMap[padding] },
         style,
       ]}
@@ -34,8 +37,13 @@ export function AppCard({ children, padding = 'md', elevated, style, ...props }:
 const styles = StyleSheet.create({
   card: {
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     borderWidth: 1,
+    borderColor: colors.borderLight,
+  },
+  flat: {
     borderColor: colors.border,
+    shadowOpacity: 0,
+    elevation: 0,
   },
 });

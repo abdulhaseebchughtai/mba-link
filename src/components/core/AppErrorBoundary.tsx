@@ -1,8 +1,10 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { Ionicons } from '@expo/vector-icons';
 import { Sentry } from '../../config/sentry';
 import { AppButton } from './AppButton';
-import { colors, spacing, typography } from '../../design';
+import { colors, spacing, typography, gradients, radius } from '../../design';
 
 interface AppErrorBoundaryProps {
   children: React.ReactNode;
@@ -33,11 +35,16 @@ export class AppErrorBoundary extends React.Component<AppErrorBoundaryProps, App
     }
 
     return (
-      <View style={styles.container}>
-        <Text style={styles.title}>Something went wrong</Text>
-        <Text style={styles.message}>The app hit an unexpected error. Please try again.</Text>
-        <AppButton title="Try again" onPress={this.handleRetry} />
-      </View>
+      <LinearGradient colors={[...gradients.heroSoft]} style={styles.container}>
+        <View style={styles.card}>
+          <View style={styles.iconWrap}>
+            <Ionicons name="warning-outline" size={40} color={colors.error} />
+          </View>
+          <Text style={styles.title}>Something went wrong</Text>
+          <Text style={styles.message}>The app hit an unexpected error. Please try again.</Text>
+          <AppButton title="Try again" onPress={this.handleRetry} fullWidth />
+        </View>
+      </LinearGradient>
     );
   }
 }
@@ -48,7 +55,25 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     padding: spacing.xl,
-    backgroundColor: colors.background,
+  },
+  card: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.xxl,
+    padding: spacing.xl,
+    width: '100%',
+    maxWidth: 340,
+    alignItems: 'center',
+    borderWidth: 1,
+    borderColor: colors.borderLight,
+  },
+  iconWrap: {
+    width: 72,
+    height: 72,
+    borderRadius: radius.xxl,
+    backgroundColor: `${colors.error}12`,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: spacing.md,
   },
   title: { ...typography.h2, color: colors.text, marginBottom: spacing.sm, textAlign: 'center' },
   message: { ...typography.body, color: colors.textSecondary, marginBottom: spacing.lg, textAlign: 'center' },

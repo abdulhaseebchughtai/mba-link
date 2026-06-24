@@ -62,7 +62,7 @@ export function PluginsScreen() {
             title="MBA plugins for PowerSchool SIS"
             subtitle="Tap a plugin to view details, request a demo, or save it."
           />
-          <AppCard padding="none" style={styles.listCard}>
+          <AppCard padding="none" style={styles.listCard} elevated>
             {premiumOrdered.map((item, index) => (
               <MobilePluginRow
                 key={item.id}
@@ -79,7 +79,7 @@ export function PluginsScreen() {
             title="Free plugins for PowerSchool SIS"
             subtitle="Do even more for free to enhance the PowerSchool SIS experience."
           />
-          <AppCard padding="none" style={styles.listCard}>
+          <AppCard padding="none" style={styles.listCard} elevated>
             {freePlugins.map((item, index) => (
               <MobileFreePluginRow
                 key={item.id}

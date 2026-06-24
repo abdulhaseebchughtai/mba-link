@@ -1,5 +1,6 @@
 import React from 'react';
 import { View, ScrollView, TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { TestimonialCategory } from '../../types';
 import { MobileSectionHeader } from './MobileSectionHeader';
@@ -10,7 +11,7 @@ import {
   TESTIMONIALS,
   getFeaturedByCategory,
 } from '../../constants/testimonialsContent';
-import { colors, spacing, radius, typography } from '../../design';
+import { colors, spacing, radius, typography, shadows } from '../../design';
 
 interface TestimonialsSectionProps {
   onSeeAll: (category?: TestimonialCategory) => void;
@@ -70,9 +71,11 @@ export function TestimonialsSection({ onSeeAll, onShare }: TestimonialsSectionPr
         ))}
       </ScrollView>
 
-      <TouchableOpacity style={styles.shareBtn} onPress={onShare ?? (() => onSeeAll())} activeOpacity={0.85}>
-        <Ionicons name="chatbubble-ellipses-outline" size={18} color="#fff" />
-        <Text style={styles.shareText}>Share your testimonial</Text>
+      <TouchableOpacity onPress={onShare ?? (() => onSeeAll())} activeOpacity={0.88} style={shadows.md}>
+        <LinearGradient colors={[colors.text, colors.bassistDark]} style={styles.shareBtn}>
+          <Ionicons name="chatbubble-ellipses-outline" size={18} color="#fff" />
+          <Text style={styles.shareText}>Share your testimonial</Text>
+        </LinearGradient>
       </TouchableOpacity>
     </View>
   );
@@ -99,12 +102,12 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     gap: spacing.sm,
-    backgroundColor: colors.text,
-    paddingVertical: 14,
+    paddingVertical: 16,
     paddingHorizontal: spacing.lg,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     alignSelf: 'center',
     marginTop: spacing.sm,
+    overflow: 'hidden',
   },
   shareText: { ...typography.label, color: '#fff', fontSize: 14 },
 });

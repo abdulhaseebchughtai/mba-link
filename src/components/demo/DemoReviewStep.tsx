@@ -15,8 +15,9 @@ export function DemoReviewStep({ draft }: DemoReviewStepProps) {
   const usDistrictLabel = draft.isUsDistrict === 'yes' ? 'Yes' : 'No';
 
   return (
-    <AppCard style={styles.card}>
+    <AppCard style={styles.card} elevated>
       <Text style={styles.title}>Review your request</Text>
+      <Text style={styles.subtitle}>Confirm your details before submitting.</Text>
       <DemoReviewRow label="Name" value={fullName} />
       <DemoReviewRow label="Role" value={draft.jobTitle} />
       <DemoReviewRow label="Email" value={draft.email} />
@@ -35,14 +36,15 @@ export function DemoReviewStep({ draft }: DemoReviewStepProps) {
 
 const styles = StyleSheet.create({
   card: { marginBottom: spacing.md },
-  title: { ...typography.h3, color: colors.text, marginBottom: spacing.md },
+  title: { ...typography.h3, color: colors.text, marginBottom: 4 },
+  subtitle: { ...typography.caption, color: colors.textSecondary, marginBottom: spacing.md },
   verifiedRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.sm,
     marginTop: spacing.md,
-    padding: spacing.sm,
-    borderRadius: radius.md,
+    padding: spacing.md,
+    borderRadius: radius.lg,
     backgroundColor: `${colors.success}12`,
   },
   verifiedText: { ...typography.caption, color: colors.success, fontWeight: '600' },

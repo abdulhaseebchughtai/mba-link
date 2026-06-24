@@ -23,9 +23,9 @@ const styles = StyleSheet.create({
   row: {
     paddingVertical: spacing.sm,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: colors.border,
+    borderBottomColor: colors.borderLight,
   },
-  label: { ...typography.caption, color: colors.textSecondary, marginBottom: 2 },
+  label: { ...typography.overline, color: colors.textMuted, textTransform: 'uppercase', marginBottom: 4 },
   value: { ...typography.bodySm, color: colors.text, fontWeight: '500' },
   multilineValue: { lineHeight: 20 },
 });

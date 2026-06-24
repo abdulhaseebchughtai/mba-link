@@ -4,8 +4,9 @@
 
 MBA Link is a premium SaaS mobile application for PowerSchool plugin discovery, professional services, demo scheduling, and district support. Built with a modular architecture optimized for scalability and interview presentation.
 
-> **Viewing diagrams:** Diagrams are embedded as images below so they render in any Markdown viewer (GitHub, VS Code, Word/Google Docs exporters). Source files live in [`docs/diagrams/`](./diagrams/) (`.mmd` + `.png`). Regenerate with:
-> `for f in docs/diagrams/*.mmd; do npx @mermaid-js/mermaid-cli -i "$f" -o "${f%.mmd}.png" -b white -w 1200; done`
+> **Viewing diagrams**
+> - **markdowntorichtext.com / Word / Google Docs:** copy the full contents of [`ARCHITECTURE.export.md`](./ARCHITECTURE.export.md) — text-based diagrams, no images required.
+> - **GitHub / VS Code:** this file uses hosted [mermaid.ink](https://mermaid.ink) image URLs. PNG sources in [`docs/diagrams/`](./diagrams/).
 
 ## Implementation Status
 
@@ -15,6 +16,9 @@ MBA Link is a premium SaaS mobile application for PowerSchool plugin discovery, 
 | Root modals | ✅ Built | `PluginDetail`, `Testimonials` |
 | Profile stack | ✅ Built | ProfileMain, SavedPlugins, DemoRequests, Settings |
 | Demo wizard | ✅ Built | 3-step flow (About you → Your needs → Review) |
+| Sentry monitoring | ✅ Built | `mba-link-mobile` — errors, session replay, EAS source maps |
+| EAS production builds | ✅ Built | `.eas/workflows/create-production-builds.yml` |
+| Premium UI design system | ✅ Built | Gradients, floating tab bar, `EmptyState`, elevated cards |
 | Auth flow (6 screens) | 🔜 Planned | Splash, Onboarding, Login, Register, Password reset |
 | Admin panel (8 screens) | 🔜 Planned | Dashboard, Users, Plugins, Services, etc. |
 | Service Detail / Contact modals | 🔜 Planned | — |
@@ -78,7 +82,7 @@ MBA Link is a premium SaaS mobile application for PowerSchool plugin discovery, 
 
 ## Screen Map
 
-![Screen Map — navigation structure showing RootNavigator, bottom tabs, profile stack, and planned auth/admin flows](./diagrams/screen-map.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ---
 
@@ -86,19 +90,19 @@ MBA Link is a premium SaaS mobile application for PowerSchool plugin discovery, 
 
 ### Authentication Flow (Planned)
 
-![Authentication flow — splash, onboarding, login/register, password reset](./diagrams/auth-flow.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ### Plugin Discovery Flow
 
-![Plugin discovery flow — home, catalog, search, detail, save, demo, contact](./diagrams/plugin-flow.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ### Demo Scheduling Flow (Current — 3 Steps)
 
-![Demo scheduling flow — 3-step wizard through success and demo requests](./diagrams/demo-flow.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ### Admin Flow (Planned)
 
-![Admin flow — profile to admin panel and management screens](./diagrams/admin-flow.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ---
 
@@ -106,25 +110,37 @@ MBA Link is a premium SaaS mobile application for PowerSchool plugin discovery, 
 
 ### Current Implementation
 
-![Current navigation — RootNavigator, MainNavigator tabs, ProfileNavigator stack, modals](./diagrams/nav-current.png)
+Floating pill tab bar with iOS blur (`MainNavigator`). Modals: `PluginDetail` (bottom sheet), `Testimonials` (right slide).
+
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ### Target Architecture (Full App)
 
-![Target navigation — auth stack, main tabs, profile, modals, and admin navigator](./diagrams/nav-target.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ---
 
 ## App Bootstrap
 
-![App bootstrap — index.ts through AppProviders to RootNavigator](./diagrams/app-bootstrap.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
-Sentry initializes via `src/config/sentry.ts` and registers the navigation container for performance tracing.
+Sentry initializes in `index.ts` via `src/config/sentry.ts` (DSN from `EXPO_PUBLIC_SENTRY_DSN`). The navigation container registers for performance tracing. Production builds upload source maps through the `@sentry/react-native/expo` plugin and EAS secrets.
+
+---
+
+## Monitoring & Builds
+
+| Concern | Location | Notes |
+|---------|----------|-------|
+| Error tracking | `src/config/sentry.ts` | Project: `abdulhaseebchughtai/mba-link-mobile` |
+| Source maps | `app.json` Sentry plugin, `metro.config.js` | Requires `SENTRY_AUTH_TOKEN` on EAS |
+| Production builds | `.eas/workflows/create-production-builds.yml` | Android + iOS via EAS Build |
 
 ---
 
 ## Component Hierarchy
 
-![Component hierarchy — core, mobile, demo, and plugin-detail component groups](./diagrams/component-hierarchy.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 **Screen pattern:** each screen is a thin container; UI lives in feature components; logic lives in hooks (e.g. `useScheduleDemoForm`, `usePlugins`).
 
@@ -132,7 +148,7 @@ Sentry initializes via `src/config/sentry.ts` and registers the navigation conta
 
 ## State & Data Flow
 
-![State and data flow — React Query hooks, Zustand stores, mock data, AsyncStorage](./diagrams/state-data-flow.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 | Store / Hook | Purpose | Persistence |
 |--------------|---------|-------------|
@@ -148,11 +164,11 @@ Sentry initializes via `src/config/sentry.ts` and registers the navigation conta
 
 ### Current (Mock)
 
-![Current API layer — React Query hooks reading mock data](./diagrams/api-mock.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ### Target (Production)
 
-![Target API layer — Axios services connected to EXPO_PUBLIC_API_URL](./diagrams/api-target.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 All target services include mock implementations for offline demo. Connect to `EXPO_PUBLIC_API_URL` for production.
 
@@ -160,32 +176,39 @@ All target services include mock implementations for offline demo. Connect to `E
 
 ## Project Structure
 
-![Project structure — mba-link-app src folder layout](./diagrams/project-structure.png)
+![Project structure — mba-link-app src folder layout](https://mermaid.ink/img/Zmxvd2NoYXJ0IFRCCiAgICBSb290WyJtYmEtbGluay1hcHAvIl0KICAgIFJvb3QgLS0+IEVudHJ5WyJBcHAudHN4IC0gaW5kZXgudHMgLSBnbG9iYWwuY3NzIl0KICAgIFJvb3QgLS0+IERvY3NbImRvY3MvQVJDSElURUNUVVJFLm1kIl0KICAgIFJvb3QgLS0+IFNyY1sic3JjLyJdCiAgICBzdWJncmFwaCBTcmNUcmVlWyJzcmMvIl0KICAgICAgICBOYXZbIm5hdmlnYXRpb24vIl0KICAgICAgICBTY3JlZW5zWyJzY3JlZW5zLyJdCiAgICAgICAgQ29tcFsiY29tcG9uZW50cy8iXQogICAgICAgIFN0b3Jlc1sic3RvcmVzLyJdCiAgICAgICAgSG9va3NbImhvb2tzLyJdCiAgICAgICAgRGVzaWduWyJkZXNpZ24vIl0KICAgICAgICBEYXRhWyJkYXRhLyJdCiAgICAgICAgQ29uZmlnWyJjb25maWcvIl0KICAgIGVuZAogICAgU3JjIC0tPiBOYXYKICAgIFNyYyAtLT4gU2NyZWVucwogICAgU3JjIC0tPiBDb21wCiAgICBTcmMgLS0+IFN0b3JlcwogICAgU3JjIC0tPiBIb29rcwogICAgU3JjIC0tPiBEZXNpZ24KICAgIFNyYyAtLT4gRGF0YQogICAgU3JjIC0tPiBDb25maWcK)
 
 ---
 
 ## Design System Components
 
+Styling uses React Native `StyleSheet` with tokens from `src/design/tokens.ts` (`expo-linear-gradient` for hero surfaces and buttons). No NativeWind classes in components.
+
 | Component | Location | Purpose |
 |-----------|----------|---------|
-| `AppButton` | `components/core` | Primary actions |
-| `AppInput` | `components/core` | Form fields |
-| `AppCard` | `components/core` | Content containers |
-| `PluginCard` | `components/core` | Plugin list item |
-| `ScreenContainer` | `components/core` | Safe area + scroll wrapper |
-| `AppHeader` | `components/core` | Branded screen header |
+| `AppButton` | `components/core` | Gradient primary/secondary actions, haptics |
+| `AppInput` | `components/core` | Form fields with focus states |
+| `AppCard` | `components/core` | Elevated content containers |
+| `PluginCard` | `components/core` | Plugin list / carousel item |
+| `ScreenContainer` | `components/core` | Gradient background + safe area scroll |
+| `AppHeader` | `components/core` | Branded / back navigation header |
+| `EmptyState` | `components/core` | Empty lists with icon + CTA |
+| `ExpertButton` | `components/core` | Animated header CTA |
 | `ChoiceChip` | `components/demo` | Filter / selection pills |
-| `MobileHeroCard` | `components/mobile` | Home hero section |
+| `MobileHeroCard` | `components/mobile` | Gradient home hero |
 
 Design tokens live in `src/design/tokens.ts`:
 
-| Token | Value |
-|-------|-------|
+| Token | Value / notes |
+|-------|----------------|
 | Primary | `#0F4C81` |
 | Secondary | `#2E86DE` |
-| Background | `#F8FAFC` |
+| Background | `#F8FAFC` (soft gradient via `gradients.heroSoft`) |
 | Surface | `#FFFFFF` |
 | Text | `#0F172A` |
+| Gradients | `primary`, `hero`, `peach`, `dark`, `accent` |
+| Radius | `sm` 8px → `xxl` 24px |
+| Shadows | `sm`, `md`, `lg`, `card`, `tabBar` |
 
 ---
 

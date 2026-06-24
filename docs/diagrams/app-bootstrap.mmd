@@ -1,5 +1,6 @@
 flowchart TB
-    IDX["index.ts registerRootComponent"]
+    IDX["index.ts"]
+    SENTRY["initSentry + Sentry.wrap(App)"]
     APP["App.tsx"]
     AP["AppProviders"]
     RN["RootNavigator"]
@@ -10,5 +11,5 @@ flowchart TB
         EB["AppErrorBoundary"]
         SB["StatusBar"]
     end
-    IDX --> APP --> AP --> RN
+    IDX --> SENTRY --> APP --> AP --> RN
     AP --> GH --> SA --> QC --> EB --> SB

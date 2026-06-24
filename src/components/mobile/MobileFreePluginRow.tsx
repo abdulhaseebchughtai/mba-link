@@ -1,8 +1,9 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { Plugin } from '../../types';
-import { colors, spacing, typography } from '../../design';
+import { colors, spacing, radius, typography } from '../../design';
 import {
   FREE_PLUGIN_COPY,
   FREE_PLUGIN_DISPLAY_NAMES,
@@ -30,9 +31,9 @@ export function MobileFreePluginRow({ plugin, onPress, isLast }: MobileFreePlugi
         <View style={styles.freeRibbon}>
           <Text style={styles.freeLabel}>FREE</Text>
         </View>
-        <View style={styles.iconBox}>
+        <LinearGradient colors={[colors.buttonBlue, colors.secondary]} style={styles.iconBox}>
           <Ionicons name={iconName} size={22} color="#fff" />
-        </View>
+        </LinearGradient>
       </View>
       <View style={styles.content}>
         <Text style={styles.title}>{displayName}</Text>
@@ -40,7 +41,9 @@ export function MobileFreePluginRow({ plugin, onPress, isLast }: MobileFreePlugi
           {description}
         </Text>
       </View>
-      <Ionicons name="chevron-forward" size={18} color={colors.textSecondary} />
+      <View style={styles.chevronCircle}>
+        <Ionicons name="chevron-forward" size={16} color={colors.secondary} />
+      </View>
     </TouchableOpacity>
   );
 }
@@ -51,16 +54,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: spacing.md,
     paddingHorizontal: spacing.md,
-    minHeight: 76,
+    minHeight: 80,
     gap: spacing.md,
   },
-  rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border },
+  rowBorder: { borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.borderLight },
   iconWrap: { width: 52, height: 52, alignItems: 'center', justifyContent: 'center' },
   iconBox: {
     width: 48,
     height: 48,
-    borderRadius: 12,
-    backgroundColor: colors.buttonBlue,
+    borderRadius: radius.lg,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -70,13 +72,21 @@ const styles = StyleSheet.create({
     left: -6,
     zIndex: 2,
     backgroundColor: colors.accentPink,
-    paddingHorizontal: 5,
+    paddingHorizontal: 6,
     paddingVertical: 2,
-    borderRadius: 4,
+    borderRadius: radius.sm,
     transform: [{ rotate: '-12deg' }],
   },
   freeLabel: { fontSize: 8, fontWeight: '800', color: '#fff', letterSpacing: 0.3 },
   content: { flex: 1 },
   title: { ...typography.section, color: colors.text, marginBottom: 2 },
   description: { ...typography.caption, color: colors.textSecondary, lineHeight: 18 },
+  chevronCircle: {
+    width: 28,
+    height: 28,
+    borderRadius: 14,
+    backgroundColor: `${colors.secondary}10`,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
 });

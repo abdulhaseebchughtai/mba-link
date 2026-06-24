@@ -1,5 +1,7 @@
 import React from 'react';
+import { Platform, StyleSheet } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import { BlurView } from 'expo-blur';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { MainTabParamList } from './types';
@@ -13,28 +15,40 @@ import { getTabIcon, MAIN_TAB_LABELS } from './tabConfig';
 
 const Tab = createBottomTabNavigator<MainTabParamList>();
 
+const TAB_BAR_HEIGHT = 62;
+const TAB_HORIZONTAL = 16;
+
 export function MainNavigator() {
   const insets = useSafeAreaInsets();
-  const tabBottom = Math.max(insets.bottom, 8);
+  const tabBottom = Math.max(insets.bottom, 10);
 
   return (
     <Tab.Navigator
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
-        tabBarInactiveTintColor: colors.textSecondary,
+        tabBarInactiveTintColor: colors.textMuted,
+        tabBarBackground: () =>
+          Platform.OS === 'ios' ? (
+            <BlurView intensity={80} tint="light" style={StyleSheet.absoluteFill} />
+          ) : undefined,
         tabBarStyle: {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
-          borderTopWidth: 1,
-          paddingTop: 6,
-          paddingBottom: tabBottom,
-          height: 52 + tabBottom,
-          ...shadows.sm,
+          position: 'absolute',
+          left: TAB_HORIZONTAL,
+          right: TAB_HORIZONTAL,
+          bottom: tabBottom,
+          height: TAB_BAR_HEIGHT,
+          paddingTop: 8,
+          paddingBottom: 8,
+          borderRadius: 22,
+          borderTopWidth: 0,
+          backgroundColor: Platform.OS === 'ios' ? 'rgba(255,255,255,0.82)' : colors.surface,
+          ...shadows.tabBar,
         },
-        tabBarLabelStyle: { fontSize: 11, fontWeight: '600' },
+        tabBarItemStyle: { paddingVertical: 2 },
+        tabBarLabelStyle: { fontSize: 10, fontWeight: '600', marginTop: 2 },
         tabBarIcon: ({ focused, color }) => (
-          <Ionicons name={getTabIcon(route.name, focused)} size={22} color={color} />
+          <Ionicons name={getTabIcon(route.name, focused)} size={focused ? 24 : 22} color={color} />
         ),
       })}
     >

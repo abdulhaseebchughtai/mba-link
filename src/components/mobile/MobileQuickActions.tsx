@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius, typography } from '../../design';
+import { colors, spacing, radius, typography, shadows } from '../../design';
 
 interface QuickAction {
   id: string;
@@ -21,16 +21,17 @@ export function MobileQuickActions({ actions }: MobileQuickActionsProps) {
       {actions.map((action) => (
         <TouchableOpacity
           key={action.id}
-          style={styles.tile}
+          style={[styles.tile, shadows.card]}
           onPress={action.onPress}
           activeOpacity={0.75}
         >
-          <View style={[styles.iconCircle, { backgroundColor: `${action.color}18` }]}>
+          <View style={[styles.iconCircle, { backgroundColor: `${action.color}14` }]}>
             <Ionicons name={action.icon} size={22} color={action.color} />
           </View>
           <Text style={styles.label} numberOfLines={2}>
             {action.label}
           </Text>
+          <Ionicons name="chevron-forward" size={14} color={colors.textMuted} style={styles.chevron} />
         </TouchableOpacity>
       ))}
     </View>
@@ -48,19 +49,21 @@ const styles = StyleSheet.create({
     width: '48%',
     flexGrow: 1,
     backgroundColor: colors.surface,
-    borderRadius: radius.lg,
+    borderRadius: radius.xl,
     borderWidth: 1,
-    borderColor: colors.border,
+    borderColor: colors.borderLight,
     padding: spacing.md,
-    minHeight: 96,
+    minHeight: 104,
+    position: 'relative',
   },
   iconCircle: {
-    width: 40,
-    height: 40,
+    width: 44,
+    height: 44,
     borderRadius: radius.md,
     alignItems: 'center',
     justifyContent: 'center',
     marginBottom: spacing.sm,
   },
-  label: { ...typography.label, color: colors.text, fontSize: 13, lineHeight: 18 },
+  label: { ...typography.label, color: colors.text, fontSize: 13, lineHeight: 18, paddingRight: spacing.md },
+  chevron: { position: 'absolute', bottom: spacing.md, right: spacing.md },
 });

@@ -4,6 +4,7 @@ import { useNavigation, useRoute, RouteProp } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { ScreenContainer, AppHeader, AppButton } from '../../components/core';
 import { MobileTestimonialCard } from '../../components/mobile/MobileTestimonialCard';
+import { MobileSectionHeader } from '../../components/mobile/MobileSectionHeader';
 import { ChoiceChip } from '../../components/demo/ChoiceChip';
 import {
   TESTIMONIALS,
@@ -55,19 +56,20 @@ export function TestimonialsScreen() {
         style={styles.filters}
         contentContainerStyle={styles.filterRow}
       >
-        <ChoiceChip label="All" selected={filter === 'all'} onPress={() => setFilter('all')} />
+        <ChoiceChip label="All" selected={filter === 'all'} onPress={() => setFilter('all')} horizontal />
         {TESTIMONIAL_CATEGORIES.map((cat) => (
           <ChoiceChip
             key={cat.id}
             label={cat.label}
             selected={filter === cat.id}
             onPress={() => setFilter(cat.id)}
+            horizontal
           />
         ))}
       </ScrollView>
 
-      {filter === 'plugin' || filter === 'all' ? (
-        <Text style={styles.sectionLabel}>Plugins</Text>
+      {(filter === 'plugin' || filter === 'all') && items.length > 0 ? (
+        <MobileSectionHeader title="Stories" subtitle={`${items.length} testimonial${items.length === 1 ? '' : 's'}`} />
       ) : null}
 
       {items.map((item) => (
@@ -82,12 +84,7 @@ export function TestimonialsScreen() {
 const styles = StyleSheet.create({
   intro: { ...typography.bodySm, color: colors.textSecondary, lineHeight: 22, marginBottom: spacing.md },
   link: { color: colors.secondary, fontWeight: '600' },
-  filters: { marginBottom: spacing.md, flexGrow: 0, maxHeight: 52 },
-  filterRow: { flexDirection: 'row', gap: spacing.sm, paddingRight: spacing.md, alignItems: 'center' },
-  sectionLabel: {
-    ...typography.h3,
-    color: colors.textSecondary,
-    marginBottom: spacing.md,
-  },
-  shareBtn: { marginTop: spacing.sm, marginBottom: spacing.lg, backgroundColor: colors.text, borderColor: colors.text },
+  filters: { marginBottom: spacing.lg, flexGrow: 0, maxHeight: 52 },
+  filterRow: { flexDirection: 'row', paddingRight: spacing.md, alignItems: 'center' },
+  shareBtn: { marginTop: spacing.md, marginBottom: spacing.lg },
 });

@@ -37,7 +37,7 @@ export function ServicesScreen() {
         subtitle="Power your school with PowerSchool expertise."
       />
 
-      <AppCard padding="none" style={styles.listCard}>
+      <AppCard padding="none" style={styles.listCard} elevated>
         <MobileServiceRow
           icon="construct-outline"
           title="Customizations"
